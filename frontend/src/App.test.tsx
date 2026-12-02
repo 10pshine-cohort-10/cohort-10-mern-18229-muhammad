@@ -2,8 +2,11 @@ import { render, screen } from '@testing-library/react';
 import App from './App';
 
 describe('App', () => {
-  it('renders the app title', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('sends logged-out users to the login screen', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Notes App' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
   });
 });
