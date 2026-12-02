@@ -25,7 +25,11 @@ export default {
     '!src/main.tsx',
     '!src/**/*.d.ts',
     '!src/setupTests.ts',
+    '!src/test-utils.tsx',
     '!src/__mocks__/**',
   ],
   coverageReporters: ['text', 'lcov'],
+  coverageThreshold: {
+    global: { lines: 80, statements: 80, functions: 75, branches: 70 },
+  },
 };

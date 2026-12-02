@@ -1,6 +1,8 @@
 /** Plain-text preview of rich text HTML, for note cards. */
 export const htmlToText = (html: string): string => {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
+  // Add a space after block-level elements so "<h1>A</h1><p>B</p>" reads "A B".
+  const spaced = html.replace(/<\/(p|h[1-6]|li|blockquote|pre|div)>|<br\s*\/?>/gi, '$& ');
+  const doc = new DOMParser().parseFromString(spaced, 'text/html');
   return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim();
 };
 

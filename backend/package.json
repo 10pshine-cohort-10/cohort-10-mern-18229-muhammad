@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "test": "mocha",
-    "test:coverage": "nyc mocha",
+    "test:coverage": "c8 mocha",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
@@ -42,9 +42,9 @@
     "@types/sanitize-html": "^2.16.2",
     "@types/sinon": "^22.0.2",
     "@types/supertest": "^7.2.1",
+    "c8": "^12.0.0",
     "chai": "^4.5.0",
     "mocha": "^12.0.3",
-    "nyc": "^18.0.0",
     "pino-pretty": "^13.2.0",
     "sinon": "^22.1.0",
     "socket.io-client": "^4.8.4",
