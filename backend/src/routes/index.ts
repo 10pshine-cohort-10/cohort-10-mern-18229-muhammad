@@ -1,5 +1,6 @@
 import { Request, Response, Router } from 'express';
 import authRoutes from './authRoutes';
+import noteRoutes from './noteRoutes';
 
 const router = Router();
 
@@ -8,5 +9,6 @@ router.get('/health', (_req: Request, res: Response): void => {
 });
 
 router.use('/auth', authRoutes);
+router.use('/notes', noteRoutes);
 
 export default router;

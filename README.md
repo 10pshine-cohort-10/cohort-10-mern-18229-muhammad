@@ -67,7 +67,22 @@ All responses use the shape `{ success: boolean, data?, message?, details? }`.
 | GET    | `/api/auth/me`      | JWT  | Current user profile             |
 | PUT    | `/api/auth/me`      | JWT  | Update profile `{ name }`        |
 
-Authenticated requests send `Authorization: Bearer <token>`.
+| GET    | `/api/notes`        | JWT  | List notes. Query: `search`, `pinned`, `sortBy` (`updatedAt`/`createdAt`/`title`), `order`, `page`, `limit` |
+| POST   | `/api/notes`        | JWT  | Create `{ title, content, pinned? }` |
+| GET    | `/api/notes/:id`    | JWT  | Get one note                     |
+| PUT    | `/api/notes/:id`    | JWT  | Update any of `{ title, content, pinned }` |
+| DELETE | `/api/notes/:id`    | JWT  | Delete a note                    |
+| GET    | `/api/notes/export` | JWT  | Download all notes as JSON       |
+| POST   | `/api/notes/import` | JWT  | Import `{ notes: [...] }` (export file format) |
+
+Authenticated requests send `Authorization: Bearer <token>`. Note content is
+rich text HTML and is sanitized on the server to prevent XSS.
+
+### Real-time updates (Socket.IO)
+
+Clients connect with `io({ auth: { token } })` and receive `note:created`,
+`note:updated`, `note:deleted` and `notes:imported` events for their own notes,
+so open tabs and devices stay in sync.
 
 ### Tests
 

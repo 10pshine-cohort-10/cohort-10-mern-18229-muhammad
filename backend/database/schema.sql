@@ -15,3 +15,16 @@ CREATE TABLE IF NOT EXISTS users (
   PRIMARY KEY (id),
   UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notes (
+  id         INT          NOT NULL AUTO_INCREMENT,
+  user_id    INT          NOT NULL,
+  title      VARCHAR(200) NOT NULL,
+  content    LONGTEXT     NOT NULL,           -- sanitized rich text HTML
+  pinned     TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at DATETIME     NOT NULL,
+  updated_at DATETIME     NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_notes_user_updated (user_id, updated_at),
+  CONSTRAINT fk_notes_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;

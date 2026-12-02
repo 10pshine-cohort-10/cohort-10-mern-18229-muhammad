@@ -2,6 +2,8 @@ import http from 'http';
 import { createApp } from './app';
 import { connectDatabase, sequelize } from './config/database';
 import { config } from './config/env';
+import './models';
+import { closeSocket, initSocket } from './socket';
 import { logger } from './utils/logger';
 
 const start = async (): Promise<void> => {
@@ -9,6 +11,7 @@ const start = async (): Promise<void> => {
     await connectDatabase();
     const app = createApp();
     const server = http.createServer(app);
+    initSocket(server);
 
     server.listen(config.port, () => {
       logger.info(`Server listening on http://localhost:${config.port} (${config.nodeEnv})`);
@@ -16,12 +19,11 @@ const start = async (): Promise<void> => {
 
     const shutdown = (signal: string): void => {
       logger.info(`${signal} received, shutting down gracefully`);
-      server.close(() => {
-        sequelize
-          .close()
-          .catch((err: unknown) => logger.error({ err }, 'Error closing database connection'))
-          .finally(() => process.exit(0));
-      });
+      closeSocket()
+        .then(() => new Promise<void>((resolve) => server.close(() => resolve())))
+        .then(() => sequelize.close())
+        .catch((err: unknown) => logger.error({ err }, 'Error during shutdown'))
+        .finally(() => process.exit(0));
     };
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
