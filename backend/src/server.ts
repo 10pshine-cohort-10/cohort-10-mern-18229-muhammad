@@ -1,10 +1,12 @@
 import http from 'http';
 import { createApp } from './app';
+import { connectDatabase, sequelize } from './config/database';
 import { config } from './config/env';
 import { logger } from './utils/logger';
 
 const start = async (): Promise<void> => {
   try {
+    await connectDatabase();
     const app = createApp();
     const server = http.createServer(app);
 
@@ -14,7 +16,12 @@ const start = async (): Promise<void> => {
 
     const shutdown = (signal: string): void => {
       logger.info(`${signal} received, shutting down gracefully`);
-      server.close(() => process.exit(0));
+      server.close(() => {
+        sequelize
+          .close()
+          .catch((err: unknown) => logger.error({ err }, 'Error closing database connection'))
+          .finally(() => process.exit(0));
+      });
     };
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));

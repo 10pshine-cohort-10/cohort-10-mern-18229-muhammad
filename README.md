@@ -47,6 +47,28 @@ npm install
 npm run dev              # http://localhost:5173 (proxies /api to the backend)
 ```
 
+### Database
+
+Create an empty MySQL database (e.g. `CREATE DATABASE notes_app;`) and set the
+`DB_*` values in `backend/.env`. Tables are created automatically on startup.
+The schema is documented in [backend/database/schema.sql](backend/database/schema.sql).
+To use PostgreSQL instead, set `DB_DIALECT=postgres` and `DB_PORT=5432`.
+
+## API
+
+All responses use the shape `{ success: boolean, data?, message?, details? }`.
+
+| Method | Endpoint            | Auth | Description                     |
+| ------ | ------------------- | ---- | ------------------------------- |
+| GET    | `/api/health`       | –    | Health check                    |
+| POST   | `/api/auth/signup`  | –    | Register `{ name, email, password }` |
+| POST   | `/api/auth/login`   | –    | Log in `{ email, password }` → JWT |
+| POST   | `/api/auth/logout`  | JWT  | Log out                          |
+| GET    | `/api/auth/me`      | JWT  | Current user profile             |
+| PUT    | `/api/auth/me`      | JWT  | Update profile `{ name }`        |
+
+Authenticated requests send `Authorization: Bearer <token>`.
+
 ### Tests
 
 ```bash
