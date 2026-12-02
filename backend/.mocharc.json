@@ -1,0 +1,8 @@
+{
+  "require": ["tsx/cjs", "test/setup.ts"],
+  "spec": ["test/**/*.test.ts"],
+  "extension": ["ts"],
+  "recursive": true,
+  "timeout": 10000,
+  "exit": true
+}
